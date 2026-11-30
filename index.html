@@ -63,8 +63,11 @@
         }
         .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
 
-        /* MAPA PRO HD */
-        #map { width: 100%; height: 100%; flex: 1; z-index: 1; filter: contrast(108%) brightness(96%); }
+        /* MAPA PRO HD SEM MARCA D'ÁGUA */
+        #map { width: 100%; height: 100%; flex: 1; z-index: 1; background: #0f172a; }
+        .leaflet-control-attribution { display: none !important; }
+        .map-theme-dark .leaflet-tile-pane { filter: invert(92%) hue-rotate(180deg) brightness(95%) contrast(105%); }
+        .map-theme-vibrant .leaflet-tile-pane { filter: saturate(118%) contrast(104%); }
 
         /* LUPA E SEARCHBAR FIXA VISÍVEL */
         .search-container {
@@ -112,6 +115,48 @@
         }
         @keyframes pulse-sos { 0% { transform: scale(1); } 70% { transform: scale(1.05); } 100% { transform: scale(1); } }
 
+        /* BANNER AO VIVO DE QUEM ESTÁ FALANDO NO RÁDIO */
+        #zello-speaker-banner {
+            position: fixed;
+            top: 135px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2900;
+            background: linear-gradient(135deg, #15803d, #065f46);
+            border: 2px solid #86efac;
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 30px;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 12px 32px rgba(22, 163, 74, 0.65);
+            backdrop-filter: blur(12px);
+            font-weight: 800;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+        .sound-wave {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            height: 16px;
+        }
+        .sound-wave span {
+            width: 3px;
+            height: 6px;
+            background: #86efac;
+            border-radius: 3px;
+            animation: wave-bounce 0.6s infinite ease-in-out alternate;
+        }
+        .sound-wave span:nth-child(2) { animation-delay: 0.15s; height: 14px; }
+        .sound-wave span:nth-child(3) { animation-delay: 0.3s; height: 10px; }
+        .sound-wave span:nth-child(4) { animation-delay: 0.45s; height: 16px; }
+        @keyframes wave-bounce {
+            from { transform: scaleY(0.4); }
+            to { transform: scaleY(1.2); }
+        }
+
         /* BOTÃO FLUTUANTE ARRASTÁVEL ESTILO ZELLO WALKIE-TALKIE */
         #zello-floating-widget {
             position: fixed;
@@ -126,8 +171,8 @@
             user-select: none;
         }
         .zello-ptt-btn {
-            width: 78px;
-            height: 78px;
+            width: 80px;
+            height: 80px;
             border-radius: 50%;
             background: radial-gradient(circle at 30% 30%, #334155, #0f172a);
             border: 4px solid var(--zello-orange);
@@ -175,11 +220,11 @@
         }
 
         .zello-status-pill {
-            background: rgba(15, 23, 42, 0.92);
+            background: rgba(15, 23, 42, 0.94);
             border: 1px solid var(--border-light);
-            padding: 3px 9px;
+            padding: 4px 10px;
             border-radius: 12px;
-            font-size: 0.62rem;
+            font-size: 0.65rem;
             font-weight: 800;
             color: #e2e8f0;
             white-space: nowrap;
@@ -248,7 +293,7 @@
 
         /* BANNERS DE ALERTAS */
         .alert-banner-hud {
-            position: absolute; top: 135px; left: 50%; transform: translateX(-50%);
+            position: absolute; top: 185px; left: 50%; transform: translateX(-50%);
             z-index: 1001; color: white; padding: 10px 16px; border-radius: 30px;
             display: none; align-items: center; gap: 12px; font-weight: 800; font-size: 0.85rem;
             box-shadow: 0 10px 30px rgba(0,0,0,0.6); border: 2px solid #fff;
@@ -291,12 +336,13 @@
         .life-marker {
             position: relative; width: 56px; height: 56px; border-radius: 50%;
             border: 3px solid var(--waze-blue); background-size: cover; background-position: center;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.5); transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.5); transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
         }
         .life-marker.parceiro { border-color: #38bdf8; }
         .life-marker.stopped { border-radius: 50%; box-shadow: 0 0 0 8px rgba(99, 102, 241, 0.3); }
-        .life-marker.driving { border-color: #fbbc04 !important; border-radius: 16px !important; }
+        .life-marker.driving { border-color: #fbbc04 !important; border-radius: 16px !important; box-shadow: 0 0 0 8px rgba(251, 188, 4, 0.35); }
         .life-marker.walking { border-color: #10b981 !important; }
+        .life-marker.speaking-radio { border-color: #22c55e !important; box-shadow: 0 0 0 14px rgba(34, 197, 94, 0.45) !important; }
 
         .marker-badge {
             position: absolute; bottom: -2px; right: -2px; background: #10b981; color: white;
@@ -374,6 +420,14 @@
         .card-info { background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255,255,255,0.05); padding: 14px; border-radius: 16px; font-size: 0.85rem; display: flex; align-items: center; gap: 12px; }
         .card-icon { width: 42px; height: 42px; border-radius: 14px; background: rgba(99, 102, 241, 0.15); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
 
+        /* SELETOR DE ESTILO DO MAPA */
+        .map-style-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+        .map-style-btn {
+            padding: 8px 4px; border-radius: 10px; border: 1px solid var(--border-light);
+            background: rgba(30, 41, 59, 0.8); color: #cbd5e1; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+        }
+        .map-style-btn.active { background: var(--waze-blue); color: #fff; border-color: #93c5fd; }
+
         /* CHAT estilo WHATSAPP + ÁUDIO ZELLO */
         .chat-messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 5px; }
         .msg-bubble { max-width: 86%; padding: 10px 14px; border-radius: 16px; font-size: 0.85rem; line-height: 1.35; position: relative; }
@@ -386,7 +440,7 @@
         .chat-input-box input { flex: 1; padding: 12px; border-radius: 12px; border: 1px solid var(--border-light); background: rgba(15, 23, 42, 0.8); color: white; outline: none; }
     </style>
 </head>
-<body>
+<body class="map-theme-vibrant">
 
     <!-- TELA DE LOGIN -->
     <div id="login-screen">
@@ -413,6 +467,12 @@
             <button class="btn-primary" id="btn-login-submit" onclick="autenticarUsuario()">Entrar no Sistema</button>
             <div id="login-error" style="color:var(--waze-red); font-size:0.8rem; margin-top:12px; font-weight:600;"></div>
         </div>
+    </div>
+
+    <!-- BANNER AO VIVO DE QUEM ESTÁ FALANDO NO RÁDIO -->
+    <div id="zello-speaker-banner">
+        <div class="sound-wave"><span></span><span></span><span></span><span></span></div>
+        <span id="zello-speaker-banner-text">🎙️ Parceiro está falando no rádio...</span>
     </div>
 
     <!-- BOTÃO FLUTUANTE ARRASTÁVEL ZELLO PTT -->
@@ -508,6 +568,7 @@
     <!-- CONTROLES FLUTUANTES -->
     <div class="controls-bar">
         <button class="btn-round btn-zello-toggle active-radio" id="btn-toggle-zello" onclick="alternarVisibilidadeZello()" title="Mostrar/Ocultar Rádio Zello"><i class="fa-solid fa-walkie-talkie"></i></button>
+        <button class="btn-round" onclick="ciclarEstiloMapa()" title="Alternar Tema do Mapa (Dia / Noite / Satélite)"><i class="fa-solid fa-layer-group"></i></button>
         <button class="btn-round btn-report" onclick="reportarAlertaTrânsito()" title="Reportar Trânsito/Acidente"><i class="fa-solid fa-triangle-exclamation"></i></button>
         <button class="btn-round" id="btn-recenter" title="Minha Localização"><i class="fa-solid fa-crosshairs"></i></button>
         <button class="btn-round" id="btn-scan-radar" onclick="carregarRadaresECameras()" title="Escanear Radares e Lojas"><i class="fa-solid fa-camera"></i></button>
@@ -551,6 +612,15 @@
 
         <!-- ABA 1: WAZE E TRÂNSITO -->
         <div class="tab-content active" id="tab-waze">
+            <div class="input-group" style="margin-bottom:4px;">
+                <label>Estilo Visual do Mapa (100% Sem Marca d'Água)</label>
+                <div class="map-style-grid">
+                    <button class="map-style-btn active" id="style-btn-rua" onclick="definirEstiloMapa('rua')">🗺️ Ruas HD</button>
+                    <button class="map-style-btn" id="style-btn-noite" onclick="definirEstiloMapa('noite')">🌙 Noturno</button>
+                    <button class="map-style-btn" id="style-btn-satelite" onclick="definirEstiloMapa('satelite')">🛰️ Satélite</button>
+                </div>
+            </div>
+
             <div class="input-group">
                 <label>Limite Max. de Velocidade (KM/H)</label>
                 <input type="number" id="input-max-speed" value="60" onchange="limiteVelocidadeMax = parseInt(this.value) || 60">
@@ -558,7 +628,7 @@
             <button class="btn-primary" id="btn-scan-action" onclick="carregarRadaresECameras()"><i class="fa-solid fa-camera"></i> Escanear Radares e Lojas Próximas</button>
             <div id="scan-status-text" style="font-size:0.75rem; color:#94a3b8; margin-top:6px; text-align:center;">Clique para buscar pontos em 3km</div>
             
-            <div class="card-info" style="margin-top:10px;">
+            <div class="card-info" style="margin-top:6px;">
                 <div class="card-icon"><i class="fa-solid fa-gauge-high"></i></div>
                 <div>
                     <div style="font-weight:700;">Velocidade Máxima Hoje</div>
@@ -569,9 +639,12 @@
             <div class="card-info">
                 <div class="card-icon" style="color:var(--zello-orange); background:rgba(249, 115, 22, 0.15);"><i class="fa-solid fa-walkie-talkie"></i></div>
                 <div style="flex:1;">
-                    <div style="font-weight:700;">Rádio Zello PTT</div>
-                    <div style="color:#94a3b8; font-size:0.75rem;">Modo Toque Único ativo: toque para falar, toque de novo para enviar. Todos os áudios ficam salvos no Chat!</div>
-                    <button class="btn-primary" style="padding:8px; font-size:0.75rem; margin-top:6px; background:var(--zello-orange);" onclick="ativarAudioReceptor()">🔊 Testar / Liberar Áudio</button>
+                    <div style="font-weight:700;">Rádio Zello PTT Pro</div>
+                    <div style="color:#94a3b8; font-size:0.75rem;">Áudio sem eco com aviso de quem está falando e histórico salvo no Chat.</div>
+                    <div style="display:flex; gap:6px; margin-top:8px;">
+                        <button class="btn-primary" style="padding:8px; font-size:0.72rem; margin-top:0; background:var(--zello-orange);" onclick="ativarAudioReceptor()">🔊 Testar Som</button>
+                        <button class="btn-primary" id="btn-anunciar-locutor" style="padding:8px; font-size:0.72rem; margin-top:0; background:#334155;" onclick="alternarAnuncioLocutor()">🗣️ Anunciar Nome: ON</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -664,19 +737,65 @@
         let instrucaoVozAnterior = '';
         let vozAtiva = true;
         let modoNavegacaoAtivo = false;
+        let rastroTrajetoCoords = [];
+        let rastroPolyline = null;
 
         // DADOS DA ROTA E RECÁLCULO AUTOMÁTICO
         let destinoAtual = null;
         let rotaCoordsAtuais = [];
         let ultimaChecagemRecalculo = 0;
 
-        // MAPA PRINCIPAL COM TILESET PRO HD NEON
-        const map = L.map('map', { zoomControl: false, fadeAnimation: true, zoomAnimation: true }).setView([-14.2350, -51.9253], 4);
-        
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-            attribution: '© OpenStreetMap / CartoDB Voyager HD', maxZoom: 19
-        }).addTo(map);
+        // =========================================================================
+        // MAPA DINÂMICO 100% GRATUITO E SEM MARCA D'ÁGUA ("API KEYS")
+        // =========================================================================
+        const map = L.map('map', {
+            zoomControl: false,
+            attributionControl: false,
+            preferCanvas: true,
+            fadeAnimation: true,
+            zoomAnimation: true
+        }).setView([-14.2350, -51.9253], 4);
 
+        const camadasBaseMapa = {
+            rua: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                crossOrigin: true
+            }),
+            noite: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                crossOrigin: true
+            }),
+            satelite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                maxZoom: 19
+            })
+        };
+
+        let estiloMapaAtual = 'rua';
+        camadasBaseMapa.rua.addTo(map);
+
+        function definirEstiloMapa(estilo) {
+            Object.values(camadasBaseMapa).forEach(layer => {
+                if (map.hasLayer(layer)) map.removeLayer(layer);
+            });
+            camadasBaseMapa[estilo].addTo(map);
+            estiloMapaAtual = estilo;
+
+            document.body.classList.remove('map-theme-dark', 'map-theme-vibrant');
+            if (estilo === 'noite') document.body.classList.add('map-theme-dark');
+            else if (estilo === 'rua') document.body.classList.add('map-theme-vibrant');
+
+            document.querySelectorAll('.map-style-btn').forEach(b => b.classList.remove('active'));
+            const activeBtn = document.getElementById('style-btn-' + estilo);
+            if (activeBtn) activeBtn.classList.add('active');
+        }
+
+        function ciclarEstiloMapa() {
+            const ordem = ['rua', 'noite', 'satelite'];
+            const proximo = ordem[(ordem.indexOf(estiloMapaAtual) + 1) % ordem.length];
+            definirEstiloMapa(proximo);
+        }
+
+        rastroPolyline = L.polyline([], { color: '#6366f1', weight: 4, opacity: 0.55, dashArray: '6, 8' }).addTo(map);
         camadaTrânsitoLinhas.addTo(map);
         camadaRotaPolyline.addTo(map);
         camadaRadares.addTo(map);
@@ -685,7 +804,7 @@
         camadaPOIs.addTo(map);
 
         // =========================================================================
-        // SISTEMA DE RÁDIO WALKIE-TALKIE ZELLO (TOQUE ÚNICO / SEGURAR + HISTÓRICO)
+        // SISTEMA DE RÁDIO WALKIE-TALKIE ZELLO PRO (ZERO ECO + AVISO DE QUEM FALA)
         // =========================================================================
         let zelloStream = null;
         let zelloRecorder = null;
@@ -694,16 +813,28 @@
         let zelloUltimoAudioId = null;
         let zelloAudioQueue = [];
         let zelloReproduzindo = false;
+        let zelloPlayerAtual = null;
         let zelloVisivel = true;
-        let zelloModoToqueUnico = true; // Padrão: Toque único (1 toque inicia, 1 toque envia)
+        let zelloModoToqueUnico = true;
         let zelloInicioGravacao = 0;
         let zelloTimerInterval = null;
+        let zelloAnunciarNome = true;
+        let ultimoLocutorAnunciado = '';
 
-        // Desbloqueia áudio no primeiro toque em qualquer lugar da página
+        // Desbloqueia áudio no primeiro toque
         document.addEventListener('pointerdown', () => {
             if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
         }, { once: true });
+
+        function alternarAnuncioLocutor() {
+            zelloAnunciarNome = !zelloAnunciarNome;
+            const btn = document.getElementById('btn-anunciar-locutor');
+            if (btn) {
+                btn.innerText = zelloAnunciarNome ? "🗣️ Anunciar Nome: ON" : "🗣️ Anunciar Nome: OFF";
+                btn.style.background = zelloAnunciarNome ? "#334155" : "#1e293b";
+            }
+        }
 
         function tocarBipeZello(tipo) {
             try {
@@ -716,33 +847,33 @@
                 gain.connect(audioCtx.destination);
 
                 const now = audioCtx.currentTime;
-                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.setValueAtTime(0.14, now);
 
                 if (tipo === 'start') {
                     osc.frequency.setValueAtTime(880, now);
-                    osc.frequency.setValueAtTime(1180, now + 0.06);
+                    osc.frequency.setValueAtTime(1180, now + 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+                    osc.start(now);
+                    osc.stop(now + 0.12);
+                } else if (tipo === 'end') {
+                    osc.frequency.setValueAtTime(1046, now);
+                    osc.frequency.setValueAtTime(784, now + 0.06);
                     gain.gain.exponentialRampToValueAtTime(0.01, now + 0.14);
                     osc.start(now);
                     osc.stop(now + 0.14);
-                } else if (tipo === 'end') {
-                    osc.frequency.setValueAtTime(1046, now);
-                    osc.frequency.setValueAtTime(784, now + 0.07);
-                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.16);
-                    osc.start(now);
-                    osc.stop(now + 0.16);
                 } else if (tipo === 'incoming') {
-                    osc.frequency.setValueAtTime(660, now);
-                    osc.frequency.setValueAtTime(990, now + 0.08);
-                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.18);
+                    osc.frequency.setValueAtTime(740, now);
+                    osc.frequency.setValueAtTime(1100, now + 0.06);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
                     osc.start(now);
-                    osc.stop(now + 0.18);
+                    osc.stop(now + 0.15);
                 }
             } catch (e) {}
         }
 
         function ativarAudioReceptor() {
             tocarBipeZello('start');
-            alert("Áudio do Rádio Zello liberado! Você ouvirá as transmissões automaticamente.");
+            alert("Áudio do Rádio Zello liberado! Você ouvirá as transmissões instantaneamente.");
         }
 
         function alternarVisibilidadeZello() {
@@ -771,40 +902,33 @@
             }
         }
 
-        // Vincula eventos do botão PTT conforme o modo ativo (Toque Único vs Segurar)
+        // Encerra o microfone completamente após gravar para eliminar chiado, interferência e retorno
+        function liberarMicrofoneZello() {
+            if (zelloStream) {
+                zelloStream.getTracks().forEach(track => track.stop());
+                zelloStream = null;
+            }
+        }
+
         (function configurarBotaoZello() {
             const btn = document.getElementById('btn-zello-ptt');
 
             btn.addEventListener('click', (e) => {
                 if (!zelloModoToqueUnico) return;
                 e.preventDefault();
-                if (!zelloTransmitindo) {
-                    iniciarTransmissaoZello(e);
-                } else {
-                    pararTransmissaoZello(e);
-                }
+                if (!zelloTransmitindo) iniciarTransmissaoZello(e);
+                else pararTransmissaoZello(e);
             });
 
-            btn.addEventListener('mousedown', (e) => {
-                if (zelloModoToqueUnico) return;
-                iniciarTransmissaoZello(e);
-            });
-            btn.addEventListener('mouseup', (e) => {
-                if (zelloModoToqueUnico) return;
-                pararTransmissaoZello(e);
-            });
-            btn.addEventListener('mouseleave', (e) => {
-                if (zelloModoToqueUnico) return;
-                pararTransmissaoZello(e);
-            });
+            btn.addEventListener('mousedown', (e) => { if (!zelloModoToqueUnico) iniciarTransmissaoZello(e); });
+            btn.addEventListener('mouseup', (e) => { if (!zelloModoToqueUnico) pararTransmissaoZello(e); });
+            btn.addEventListener('mouseleave', (e) => { if (!zelloModoToqueUnico) pararTransmissaoZello(e); });
 
             btn.addEventListener('touchstart', (e) => {
-                if (zelloModoToqueUnico) return;
-                iniciarTransmissaoZello(e);
+                if (!zelloModoToqueUnico) iniciarTransmissaoZello(e);
             }, { passive: false });
             btn.addEventListener('touchend', (e) => {
-                if (zelloModoToqueUnico) return;
-                pararTransmissaoZello(e);
+                if (!zelloModoToqueUnico) pararTransmissaoZello(e);
             }, { passive: false });
         })();
 
@@ -812,10 +936,22 @@
             if (e) e.preventDefault();
             if (zelloTransmitindo) return;
 
+            // Pausa qualquer áudio que esteja tocando para evitar microfonia/eco
+            if (zelloPlayerAtual) {
+                zelloPlayerAtual.pause();
+                zelloPlayerAtual = null;
+                zelloReproduzindo = false;
+            }
+
             try {
-                if (!zelloStream || !zelloStream.active) {
-                    zelloStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
-                }
+                zelloStream = await navigator.mediaDevices.getUserMedia({
+                    audio: {
+                        echoCancellation: true,
+                        noiseSuppression: true,
+                        autoGainControl: true,
+                        channelCount: 1
+                    }
+                });
 
                 zelloTransmitindo = true;
                 zelloChunks = [];
@@ -829,7 +965,7 @@
                 btn.classList.add('transmitting');
                 ledDot.style.color = 'var(--waze-red)';
                 label.innerText = zelloModoToqueUnico ? "ENVIAR 0s" : "FALANDO 0s";
-                statusTxt.innerText = "Transmitindo ao vivo...";
+                statusTxt.innerText = `🎙️ ${meuUsuario} falando...`;
                 tocarBipeZello('start');
 
                 clearInterval(zelloTimerInterval);
@@ -837,22 +973,30 @@
                     if (!zelloTransmitindo) return;
                     const segs = Math.floor((Date.now() - zelloInicioGravacao) / 1000);
                     label.innerText = zelloModoToqueUnico ? `ENVIAR ${segs}s` : `FALANDO ${segs}s`;
-                    if (segs >= 30) pararTransmissaoZello(); // Limite automático de 30s para manter o banco rápido
+                    if (segs >= 25) pararTransmissaoZello();
                 }, 500);
 
-                db.ref('radio_status/' + meuPerfil).set({ falante: meuUsuario, falando: true, timestamp: Date.now() });
+                // Avisa instantaneamente no Firebase quem está falando
+                db.ref('radio_status/' + meuPerfil).set({
+                    falante: meuUsuario,
+                    falando: true,
+                    timestamp: Date.now()
+                });
 
                 const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : '';
-                zelloRecorder = mimeType ? new MediaRecorder(zelloStream, { mimeType, audioBitsPerSecond: 20000 }) : new MediaRecorder(zelloStream);
+                zelloRecorder = mimeType
+                    ? new MediaRecorder(zelloStream, { mimeType, audioBitsPerSecond: 16000 })
+                    : new MediaRecorder(zelloStream);
 
                 zelloRecorder.ondataavailable = (ev) => {
                     if (ev.data && ev.data.size > 0) zelloChunks.push(ev.data);
                 };
 
                 zelloRecorder.onstop = () => {
+                    liberarMicrofoneZello();
                     const duracaoSeg = Math.max(1, Math.round((Date.now() - zelloInicioGravacao) / 1000));
                     const blob = new Blob(zelloChunks, { type: zelloRecorder.mimeType || 'audio/webm' });
-                    if (blob.size < 350) return;
+                    if (blob.size < 300) return;
 
                     const reader = new FileReader();
                     reader.onloadend = () => {
@@ -860,7 +1004,7 @@
                         const hora = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                         const agora = Date.now();
 
-                        // 1. Envia no canal PTT ao vivo (para tocar na hora no celular do parceiro)
+                        // 1. Envia no canal PTT ao vivo (pacote leve = sem atraso)
                         db.ref('radio_ptt').push({
                             emissor: meuUsuario,
                             perfil: meuPerfil,
@@ -869,7 +1013,7 @@
                             timestamp: agora
                         });
 
-                        // 2. Salva no histórico permanente da aba Chat
+                        // 2. Salva no histórico da aba Chat
                         db.ref('chat').push({
                             tipo: 'audio',
                             emissor: meuUsuario,
@@ -883,9 +1027,11 @@
                     reader.readAsDataURL(blob);
                 };
 
-                zelloRecorder.start();
+                // Coleta blocos a cada 250ms para encerramento e envio imediatos
+                zelloRecorder.start(250);
             } catch (err) {
                 zelloTransmitindo = false;
+                liberarMicrofoneZello();
                 clearInterval(zelloTimerInterval);
                 alert("Permita o acesso ao microfone no navegador para usar o Rádio Zello!");
             }
@@ -909,81 +1055,136 @@
             statusTxt.innerText = "Canal Livre";
             tocarBipeZello('end');
 
-            db.ref('radio_status/' + meuPerfil).set({ falante: meuUsuario, falando: false, timestamp: Date.now() });
+            db.ref('radio_status/' + meuPerfil).set({
+                falante: meuUsuario,
+                falando: false,
+                timestamp: Date.now()
+            });
 
             if (zelloRecorder && zelloRecorder.state !== 'inactive') {
                 zelloRecorder.stop();
+            } else {
+                liberarMicrofoneZello();
             }
+        }
+
+        function mostrarBannerFalante(nome, ativo) {
+            const banner = document.getElementById('zello-speaker-banner');
+            const txt = document.getElementById('zello-speaker-banner-text');
+            if (!banner || !txt) return;
+
+            if (ativo) {
+                txt.innerText = `🎙️ ${nome} está falando no rádio...`;
+                banner.style.display = 'flex';
+            } else {
+                banner.style.display = 'none';
+            }
+        }
+
+        function falarNomeLocutor(nome) {
+            if (!zelloAnunciarNome || !('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(`${nome} falando`);
+                u.lang = 'pt-BR';
+                u.rate = 1.25;
+                window.speechSynthesis.speak(u);
+            } catch (e) {}
         }
 
         function escutarRadioZello() {
             const inicioSessao = Date.now();
 
+            // Limpa fila antiga do PTT ao abrir o app para evitar atraso/acúmulo
+            db.ref('radio_ptt').once('value', (snap) => {
+                snap.forEach((child) => {
+                    const v = child.val();
+                    if (v && v.timestamp < inicioSessao - 15000) {
+                        db.ref('radio_ptt/' + child.key).remove().catch(() => {});
+                    }
+                });
+            });
+
+            // Escuta em tempo real QUEM está falando agora
             db.ref('radio_status/' + parceiroPerfil).on('value', (snap) => {
                 const st = snap.val();
                 const btn = document.getElementById('btn-zello-ptt');
                 const statusTxt = document.getElementById('zello-status-text');
                 const ledDot = document.getElementById('zello-led-dot');
+                const nomeParceiro = (st && st.falante) ? st.falante : 'Amor';
 
-                if (st && st.falando && (Date.now() - st.timestamp < 32000)) {
+                if (st && st.falando && (Date.now() - st.timestamp < 28000)) {
                     btn.classList.add('receiving');
                     ledDot.style.color = '#4ade80';
-                    statusTxt.innerText = `${st.falante || 'Amor'} falando...`;
+                    statusTxt.innerText = `🎙️ ${nomeParceiro} falando...`;
+                    mostrarBannerFalante(nomeParceiro, true);
+
+                    if (ultimoLocutorAnunciado !== `${nomeParceiro}_${st.timestamp}`) {
+                        ultimoLocutorAnunciado = `${nomeParceiro}_${st.timestamp}`;
+                        falarNomeLocutor(nomeParceiro);
+                    }
                 } else if (!zelloTransmitindo && !zelloReproduzindo) {
                     btn.classList.remove('receiving');
                     ledDot.style.color = 'var(--waze-green)';
                     statusTxt.innerText = "Canal Livre";
+                    mostrarBannerFalante('', false);
                 }
             });
 
-            db.ref('radio_ptt').limitToLast(5).on('child_added', (snap) => {
+            // Escuta mensagens de áudio chegando do parceiro
+            db.ref('radio_ptt').limitToLast(3).on('child_added', (snap) => {
                 const msg = snap.val();
                 const key = snap.key;
                 if (!msg || !msg.audio) return;
                 if (msg.perfil === meuPerfil) return;
-                if (msg.timestamp < inicioSessao - 3000) return;
+                if (msg.timestamp < inicioSessao - 4000) return;
                 if (key === zelloUltimoAudioId) return;
 
                 zelloUltimoAudioId = key;
                 zelloAudioQueue.push(msg);
                 processarFilaAudioZello();
 
-                // Limpa apenas a fila temporária PTT (o histórico permanece salvo em /chat)
-                setTimeout(() => { db.ref('radio_ptt/' + key).remove().catch(() => {}); }, 60000);
+                setTimeout(() => { db.ref('radio_ptt/' + key).remove().catch(() => {}); }, 25000);
             });
         }
 
         function processarFilaAudioZello() {
-            if (zelloReproduzindo || zelloAudioQueue.length === 0) return;
+            if (zelloReproduzindo || zelloAudioQueue.length === 0 || zelloTransmitindo) return;
 
             zelloReproduzindo = true;
             const item = zelloAudioQueue.shift();
             const btn = document.getElementById('btn-zello-ptt');
             const statusTxt = document.getElementById('zello-status-text');
+            const nomeEmissor = item.emissor || 'Amor';
 
             btn.classList.add('receiving');
-            statusTxt.innerText = `🔊 ${item.emissor || 'Amor'}`;
+            statusTxt.innerText = `🔊 ${nomeEmissor}`;
+            mostrarBannerFalante(nomeEmissor, true);
             tocarBipeZello('incoming');
 
             const audioPlayer = new Audio(item.audio);
-            audioPlayer.onended = () => {
+            zelloPlayerAtual = audioPlayer;
+
+            const finalizarReproducao = () => {
                 zelloReproduzindo = false;
+                zelloPlayerAtual = null;
                 if (zelloAudioQueue.length === 0 && !zelloTransmitindo) {
                     btn.classList.remove('receiving');
                     statusTxt.innerText = "Canal Livre";
+                    mostrarBannerFalante('', false);
                     tocarBipeZello('end');
                 } else {
                     processarFilaAudioZello();
                 }
             };
-            audioPlayer.onerror = () => {
-                zelloReproduzindo = false;
-                btn.classList.remove('receiving');
-                statusTxt.innerText = "Canal Livre";
-            };
+
+            audioPlayer.onended = finalizarReproducao;
+            audioPlayer.onerror = finalizarReproducao;
             audioPlayer.play().catch(() => {
                 zelloReproduzindo = false;
+                zelloPlayerAtual = null;
                 btn.classList.remove('receiving');
+                mostrarBannerFalante('', false);
                 statusTxt.innerText = "Ouça no Chat 💬";
             });
         }
@@ -1278,11 +1479,11 @@
 
             let menorDistancia = Infinity;
             rotaCoordsAtuais.forEach(coord => {
-                const d = calcularDistancia(lat, lng, coord[0], coord[1]);
-                if (d < menorDistancia) menorDistancia = d;
+                const dist = calcularDistancia(lat, lng, coord[0], coord[1]);
+                if (dist < menorDistancia) menorDistancia = dist;
             });
 
-            if (menorDistancia > 30) {
+            if (menorDistancia > 35) {
                 traçarRotaParaDestino(destinoAtual.lat, destinoAtual.lng, destinoAtual.nome, true);
             }
         }
@@ -1710,6 +1911,11 @@
                     verificarAlertasVelocidadeERadar(v);
                     verificarDesvioERecalcular(lat, lng);
 
+                    // Atualiza rastro dinâmico no mapa
+                    rastroTrajetoCoords.push([lat, lng]);
+                    if (rastroTrajetoCoords.length > 60) rastroTrajetoCoords.shift();
+                    rastroPolyline.setLatLngs(rastroTrajetoCoords);
+
                     document.getElementById('stat-speed').innerHTML = `${v.toFixed(0)} <span style="font-size:0.7rem;">km/h</span>`;
 
                     if (!meuMarcador) {
@@ -1722,7 +1928,8 @@
                     }
 
                     if (modoNavegacaoAtivo) {
-                        map.panTo([lat, lng], { animate: true, duration: 0.8 });
+                        const zoomDinamico = v > 70 ? 16 : (v > 35 ? 17 : 18);
+                        map.setView([lat, lng], zoomDinamico, { animate: true, duration: 0.6 });
                     }
 
                     db.ref('casal/' + meuPerfil).set({
@@ -1815,14 +2022,14 @@
                         bubble.innerHTML = `
                             <div class="sender-name">
                                 <i class="fa-solid fa-walkie-talkie" style="color:var(--zello-orange);"></i>
-                                ${isMe ? 'Você' : m.emissor} (${m.duracao || 1}s)
+                                ${isMe ? 'Você' : (m.emissor || 'Amor')} (${m.duracao || 1}s)
                             </div>
                             <audio class="msg-audio-player" controls preload="none" src="${m.audio}"></audio>
                             <div class="meta">${m.hora || ''}</div>
                         `;
                     } else {
                         bubble.innerHTML = `
-                            <div class="sender-name">${isMe ? 'Você' : m.emissor}</div>
+                            <div class="sender-name">${isMe ? 'Você' : (m.emissor || 'Amor')}</div>
                             <div>${m.mensagem || ''}</div>
                             <div class="meta">${m.hora || ''}</div>
                         `;
