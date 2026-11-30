@@ -83,15 +83,10 @@
         }
         .leaflet-control-attribution { display: none !important; }
 
-        /* Temas de Mapa: Normal (padrão limpo), Noturno e Satélite */
-        .map-theme-normal .leaflet-tile-pane {
-            filter: saturate(112%) contrast(103%);
-        }
-        .map-theme-noturno .leaflet-tile-pane {
-            filter: invert(93%) hue-rotate(195deg) brightness(96%) contrast(114%) saturate(135%);
-        }
+        .map-theme-normal .leaflet-tile-pane { filter: saturate(112%) contrast(103%); }
+        .map-theme-noturno .leaflet-tile-pane { filter: invert(93%) hue-rotate(195deg) brightness(96%) contrast(114%) saturate(135%); }
 
-        /* BOTÃO FLUTUANTE RECENTRAR QUANDO USUÁRIO DÁ ZOOM/ARRASTA NA NAVEGAÇÃO */
+        /* BOTÃO FLUTUANTE RECENTRAR */
         #btn-resume-follow {
             position: absolute; bottom: 95px; left: 50%; transform: translateX(-50%);
             z-index: 2600; background: #2563eb; color: #fff; border: 2px solid #fff;
@@ -130,22 +125,26 @@
             position: absolute; top: 72px; left: 50%; transform: translateX(-50%);
             z-index: 1000; background: var(--card-bg); backdrop-filter: blur(14px);
             padding: 7px 14px; border-radius: 40px; border: 1px solid var(--border-light);
-            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
             width: 92%; max-width: 500px; box-shadow: 0 10px 30px rgba(0,0,0,0.4);
         }
-        .header-profile { display: flex; align-items: center; gap: 10px; }
+        .header-profile { display: flex; align-items: center; gap: 8px; min-width: 0; }
         .header-avatar {
-            width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--waze-blue);
-            background-size: cover; background-position: center;
+            width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--waze-blue);
+            background-size: cover; background-position: center; flex-shrink: 0;
         }
-        .btn-install-app {
-            padding: 6px 12px; border-radius: 20px; background: rgba(56, 189, 248, 0.18);
-            border: 1px solid var(--waze-blue); color: #7dd3fc; font-size: 0.72rem; font-weight: 800; cursor: pointer;
-            display: none;
+        .btn-bg-pill {
+            padding: 6px 10px; border-radius: 20px; background: rgba(249, 115, 22, 0.2);
+            border: 1px solid var(--zello-orange); color: #fdba74; font-size: 0.68rem; font-weight: 800; cursor: pointer;
+            white-space: nowrap; display: flex; align-items: center; gap: 4px;
+        }
+        .btn-bg-pill.active-bg {
+            background: var(--waze-green); border-color: #bbf7d0; color: #052e16;
+            box-shadow: 0 0 12px rgba(34, 197, 94, 0.55);
         }
         .btn-sos-header {
-            padding: 7px 14px; border-radius: 30px; background: var(--waze-red); color: white;
-            border: 2px solid #fca5a5; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+            padding: 7px 12px; border-radius: 30px; background: var(--waze-red); color: white;
+            border: 2px solid #fca5a5; font-size: 0.75rem; font-weight: 800; cursor: pointer;
             box-shadow: 0 0 15px rgba(239, 68, 68, 0.6); animation: pulse-sos 1.5s infinite;
         }
         @keyframes pulse-sos { 0% { transform: scale(1); } 70% { transform: scale(1.05); } 100% { transform: scale(1); } }
@@ -170,6 +169,9 @@
             position: fixed; bottom: 192px; left: 18px; z-index: 2800;
             display: flex; flex-direction: column; align-items: center; gap: 4px;
             touch-action: none; user-select: none;
+        }
+        .zello-top-actions {
+            display: flex; align-items: center; gap: 4px;
         }
         .zello-ptt-btn {
             width: 76px; height: 76px; border-radius: 50%;
@@ -208,6 +210,11 @@
         }
         .zello-mode-chip.tap-active { background: var(--zello-orange); color: #fff; }
         .zello-drag-handle { font-size: 0.6rem; color: #fff; cursor: grab; padding: 2px 8px; background: rgba(11, 17, 32, 0.88); border-radius: 8px; }
+        .zello-pip-mini-btn {
+            font-size: 0.62rem; color: #fff; cursor: pointer; padding: 2px 7px;
+            background: #2563eb; border: 1px solid #93c5fd; border-radius: 8px; font-weight: 800;
+        }
+        .zello-pip-mini-btn.pip-on { background: #16a34a; border-color: #86efac; }
 
         /* HUD MODO NAVEGAÇÃO */
         #nav-hud-overlay {
@@ -365,7 +372,6 @@
         .card-info { background: rgba(30, 41, 59, 0.55); border: 1px solid rgba(255,255,255,0.06); padding: 13px; border-radius: 16px; font-size: 0.84rem; display: flex; align-items: center; gap: 12px; }
         .card-icon { width: 40px; height: 40px; border-radius: 12px; background: rgba(56, 189, 248, 0.15); color: var(--waze-blue); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; }
 
-        /* SELETOR DE ESTILO DO MAPA */
         .map-style-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
         .map-style-btn {
             padding: 9px 4px; border-radius: 10px; border: 1px solid var(--border-light);
@@ -389,9 +395,19 @@
             border: 1px solid var(--zello-orange); border-radius: 18px; padding: 12px;
             display: flex; align-items: center; justify-content: space-between; gap: 10px;
         }
+        .bg-control-card {
+            background: rgba(15, 23, 42, 0.92); border: 1px solid var(--border-light);
+            border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+        }
+        .bg-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     </style>
 </head>
 <body class="map-theme-normal">
+
+    <!-- Elementos ocultos para manter áudio & PiP nativo em 2º plano -->
+    <audio id="bg-keepalive-audio" loop playsinline style="display:none;"></audio>
+    <video id="pip-fallback-video" muted playsinline style="position:fixed; width:1px; height:1px; opacity:0; pointer-events:none;"></video>
+    <canvas id="pip-fallback-canvas" width="320" height="180" style="display:none;"></canvas>
 
     <!-- TELA DE LOGIN -->
     <div id="login-screen">
@@ -428,7 +444,10 @@
 
     <!-- BOTÃO FLUTUANTE ARRASTÁVEL ZELLO PTT -->
     <div id="zello-floating-widget">
-        <div class="zello-drag-handle" id="zello-drag-handle" title="Arraste para mover o rádio"><i class="fa-solid fa-grip"></i> Rádio</div>
+        <div class="zello-top-actions">
+            <div class="zello-drag-handle" id="zello-drag-handle" title="Arraste para mover o rádio"><i class="fa-solid fa-grip"></i> Rádio</div>
+            <button class="zello-pip-mini-btn" id="btn-widget-pip" onclick="alternarRadioSegundoPlano()" title="Janela flutuante sobre outros apps">2º Plano</button>
+        </div>
         <button class="zello-ptt-btn" id="btn-zello-ptt">
             <i class="fa-solid fa-walkie-talkie"></i>
             <span id="zello-btn-label">TOCAR</span>
@@ -456,15 +475,17 @@
     <div class="glass-header" id="main-header">
         <div class="header-profile">
             <div class="header-avatar" id="header-avatar-img"></div>
-            <div>
-                <div id="label-usuario" style="font-weight:800; font-size:0.84rem;">Conectando...</div>
+            <div style="min-width:0;">
+                <div id="label-usuario" style="font-weight:800; font-size:0.82rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Conectando...</div>
                 <div id="status-rede" style="font-size:0.65rem; color:var(--waze-green); display:flex; align-items:center; gap:4px;">
                     <i class="fa-solid fa-circle" style="font-size:0.5rem;"></i> Conectado
                 </div>
             </div>
         </div>
-        <div style="display:flex; align-items:center; gap:6px;">
-            <button class="btn-install-app" id="btn-install-pwa" onclick="instalarAppAndroid()"><i class="fa-brands fa-android"></i> Instalar App</button>
+        <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+            <button class="btn-bg-pill" id="btn-header-bg-radio" onclick="alternarRadioSegundoPlano()" title="Ativar/Desligar Rádio Flutuante em Segundo Plano">
+                <i class="fa-solid fa-up-right-from-square"></i> <span id="header-bg-radio-label">2º Plano: OFF</span>
+            </button>
             <button class="btn-sos-header" onclick="dispararSOS()">SOS 🚨</button>
         </div>
     </div>
@@ -616,7 +637,7 @@
             </div>
         </div>
 
-        <!-- ABA 3: EXCLUSIVA DE ÁUDIOS DO RÁDIO ZELLO -->
+        <!-- ABA 3: EXCLUSIVA DE ÁUDIOS DO RÁDIO ZELLO + 2º PLANO FLUTUANTE -->
         <div class="tab-content" id="tab-radio">
             <div class="radio-panel-ptt-box">
                 <div>
@@ -626,6 +647,25 @@
                 <button class="btn-primary" id="btn-radio-panel-rec" style="width:auto; padding:9px 14px; margin:0; background:var(--zello-orange); font-size:0.78rem;" onclick="alternarGravacaoPeloPainel()">
                     <i class="fa-solid fa-microphone"></i> Falar Agora
                 </button>
+            </div>
+
+            <!-- CONTROLE DE SEGUNDO PLANO E BOTÃO FLUTUANTE SOBRE OUTROS APPS -->
+            <div class="bg-control-card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-weight:800; font-size:0.8rem; color:#38bdf8;"><i class="fa-solid fa-layer-group"></i> Rádio em 2º Plano (Sobre Tela)</span>
+                    <span id="bg-radio-badge" style="font-size:0.68rem; font-weight:900; padding:2px 8px; border-radius:10px; background:#334155; color:#cbd5e1;">DESLIGADO</span>
+                </div>
+                <div style="font-size:0.72rem; color:#94a3b8; line-height:1.35;">
+                    Mantém o rádio ativo e abre o botão flutuante por cima de outros apps mesmo ao sair/minimizar.
+                </div>
+                <div class="bg-btn-row">
+                    <button class="btn-primary" style="margin:0; padding:9px; font-size:0.74rem; background:#16a34a;" onclick="ativarRadioSegundoPlano(true)">
+                        <i class="fa-solid fa-play"></i> Ligar 2º Plano
+                    </button>
+                    <button class="btn-primary" style="margin:0; padding:9px; font-size:0.74rem; background:#dc2626;" onclick="desligarRadioSegundoPlano()">
+                        <i class="fa-solid fa-power-off"></i> Desligar 2º Plano
+                    </button>
+                </div>
             </div>
 
             <div style="display:flex; gap:6px;">
@@ -675,11 +715,10 @@
             </div>
 
             <div class="card-info" style="flex-direction:column; align-items:flex-start; gap:6px;">
-                <div style="font-weight:800; color:#38bdf8;"><i class="fa-brands fa-android"></i> Instalar como App Android</div>
+                <div style="font-weight:800; color:#38bdf8;"><i class="fa-brands fa-android"></i> Instalar como App Android & Sobreposição</div>
                 <div style="font-size:0.75rem; color:#cbd5e1; line-height:1.4;">
-                    1. Abra este arquivo via HTTPS no Chrome do Android.<br>
-                    2. Toque nos <b>3 pontinhos (⋮)</b> → <b>Instalar aplicativo</b>.<br>
-                    3. O app abrirá em tela cheia e manterá a tela acesa durante o GPS.
+                    1. Instale pela opção <b>Adicionar à tela inicial / Instalar aplicativo</b>.<br>
+                    2. Ative <b>2º Plano: ON</b> para manter a bolha flutuante do rádio sobre outros apps.
                 </div>
                 <button class="btn-primary" style="padding:9px; font-size:0.78rem; background:#16a34a;" onclick="instalarAppAndroid()">📲 Instalar / Tela Cheia Agora</button>
             </div>
@@ -695,9 +734,11 @@
 
     <script>
         // =========================================================================
-        // 0. MODO APLICATIVO ANDROID (PWA MANIFEST DINÂMICO + WAKE LOCK)
+        // 0. MODO APLICATIVO ANDROID (PWA + SERVICE WORKER + WAKE LOCK)
         // =========================================================================
         let deferredInstallPrompt = null;
+        let wakeLockSentinel = null;
+
         (function configurarModoAppAndroid() {
             const manifestObj = {
                 name: "LifeCasal 360 - GPS & Rádio",
@@ -720,11 +761,26 @@
             const manifestEl = document.getElementById('pwa-manifest');
             if (manifestEl) manifestEl.href = URL.createObjectURL(blobManifest);
 
+            // Service Worker dinâmico para suporte a notificações/2º plano quando hospedado em HTTPS
+            if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+                const swCode = `
+                    self.addEventListener('install', e => self.skipWaiting());
+                    self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+                    self.addEventListener('notificationclick', e => {
+                        e.notification.close();
+                        e.waitUntil(self.clients.matchAll({ type: 'window' }).then(clients => {
+                            if (clients.length > 0) return clients[0].focus();
+                            return self.clients.openWindow('./');
+                        }));
+                    });
+                `;
+                const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+            }
+
             window.addEventListener('beforeinstallprompt', (e) => {
                 e.preventDefault();
                 deferredInstallPrompt = e;
-                const btnInstall = document.getElementById('btn-install-pwa');
-                if (btnInstall) btnInstall.style.display = 'inline-block';
             });
         })();
 
@@ -733,16 +789,27 @@
                 deferredInstallPrompt.prompt();
                 await deferredInstallPrompt.userChoice;
                 deferredInstallPrompt = null;
-                document.getElementById('btn-install-pwa').style.display = 'none';
             } else if (document.documentElement.requestFullscreen) {
                 document.documentElement.requestFullscreen().catch(() => {});
-                alert("Para fixar o ícone na tela inicial do Android: toque no menu (⋮) do Chrome e escolha 'Adicionar à tela inicial' ou 'Instalar aplicativo'.");
+                alert("Para fixar na tela inicial do Android: toque nos 3 pontinhos (⋮) do Chrome e escolha 'Instalar aplicativo' ou 'Adicionar à tela inicial'.");
             }
         }
 
         async function ativarTelaSempreAcesa() {
             try {
-                if ('wakeLock' in navigator) await navigator.wakeLock.request('screen');
+                if ('wakeLock' in navigator && !wakeLockSentinel) {
+                    wakeLockSentinel = await navigator.wakeLock.request('screen');
+                    wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; });
+                }
+            } catch (e) {}
+        }
+
+        function liberarTelaSempreAcesa() {
+            try {
+                if (wakeLockSentinel) {
+                    wakeLockSentinel.release();
+                    wakeLockSentinel = null;
+                }
             } catch (e) {}
         }
 
@@ -764,6 +831,7 @@
         let meuPerfil = 'pessoa1', parceiroPerfil = 'pessoa2', meuUsuario = '';
         let meuMarcador = null, marcadorParceiro = null;
         let minhaUltimaPos = null, parceiroUltimaPos = null;
+        let ultimaPosEnviadaFirebase = null;
         let fotoPerfilUrl = '', bateriaNivel = 100, maxSpeedRecorded = 0;
         let limiteVelocidadeMax = 60;
         let lugaresCadastrados = {};
@@ -774,11 +842,10 @@
         let listaIncidentesAtivos = [];
         let vozAtiva = true;
         let modoNavegacaoAtivo = false;
-        let cameraLivreManual = false; // Controla se usuário deu zoom/arrastou o mapa manualmente
+        let cameraLivreManual = false;
         let rastroTrajetoCoords = [];
         let rastroPolyline = null;
 
-        // DADOS DA ROTA E VOZ TURN-BY-TURN
         let destinoAtual = null;
         let rotaCoordsAtuais = [];
         let etapasRotaAtuais = [];
@@ -790,7 +857,7 @@
         let semaforosIntervalId = null;
 
         // =========================================================================
-        // 2. MAPA OTIMIZADO EM MODO NORMAL (COM ZOOM MANUAL LIVRE)
+        // 2. MAPA OTIMIZADO EM MODO NORMAL (ZOOM LIVRE)
         // =========================================================================
         const map = L.map('map', {
             zoomControl: false,
@@ -803,31 +870,25 @@
         }).setView([-14.2350, -51.9253], 4);
 
         const camadasBaseMapa = {
-            normal: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, updateWhenIdle: false, keepBuffer: 4 }),
-            satelite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, keepBuffer: 4 }),
-            noturno: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, updateWhenIdle: false, keepBuffer: 4 })
+            normal: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, updateWhenIdle: true, keepBuffer: 3 }),
+            satelite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, keepBuffer: 3 }),
+            noturno: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, updateWhenIdle: true, keepBuffer: 3 })
         };
 
         let estiloMapaAtual = 'normal';
         camadasBaseMapa.normal.addTo(map);
 
-        // Detecta quando o usuário interage (zoom ou arraste) para NÃO resetar o zoom
         map.on('dragstart zoomstart', (e) => {
-            // Ignora eventos disparados programaticamente
             if (e && e.originalEvent) {
                 cameraLivreManual = true;
-                if (modoNavegacaoAtivo) {
-                    document.getElementById('btn-resume-follow').style.display = 'flex';
-                }
+                if (modoNavegacaoAtivo) document.getElementById('btn-resume-follow').style.display = 'flex';
             }
         });
 
         function retomarSeguimentoCamera() {
             cameraLivreManual = false;
             document.getElementById('btn-resume-follow').style.display = 'none';
-            if (minhaUltimaPos) {
-                map.panTo(minhaUltimaPos, { animate: true });
-            }
+            if (minhaUltimaPos) map.panTo(minhaUltimaPos, { animate: true });
         }
 
         function definirEstiloMapa(estilo) {
@@ -858,7 +919,277 @@
         camadaPOIs.addTo(map);
 
         // =========================================================================
-        // 3. RÁDIO ZELLO PTT + HISTÓRICO SALVO NA ABA RÁDIO 📻
+        // 3. RÁDIO FLUTUANTE EM 2º PLANO (SOBRE OUTROS APPS) + OPÇÃO DE DESLIGAR
+        // =========================================================================
+        let radioSegundoPlanoAtivo = false;
+        let pipJanelaExterna = null;
+        let pipCanvasInterval = null;
+        let zelloEstadoTextoAtual = "Canal Livre";
+        let zelloEstadoCorAtual = "#22c55e";
+
+        function gerarWavSilencioBase64() {
+            // Gera um WAV silencioso de 1s em memória para manter o canal de mídia vivo no Android em 2º plano
+            const sampleRate = 8000;
+            const numSamples = sampleRate;
+            const buffer = new ArrayBuffer(44 + numSamples * 2);
+            const view = new DataView(buffer);
+            const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+            writeStr(0, 'RIFF');
+            view.setUint32(4, 36 + numSamples * 2, true);
+            writeStr(8, 'WAVE');
+            writeStr(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            writeStr(36, 'data');
+            view.setUint32(40, numSamples * 2, true);
+            const blob = new Blob([buffer], { type: 'audio/wav' });
+            return URL.createObjectURL(blob);
+        }
+
+        function atualizarUISegundoPlano() {
+            const btnHeader = document.getElementById('btn-header-bg-radio');
+            const labelHeader = document.getElementById('header-bg-radio-label');
+            const btnWidget = document.getElementById('btn-widget-pip');
+            const badgeSidebar = document.getElementById('bg-radio-badge');
+
+            if (radioSegundoPlanoAtivo) {
+                if (btnHeader) btnHeader.classList.add('active-bg');
+                if (labelHeader) labelHeader.innerText = "2º Plano: ON";
+                if (btnWidget) { btnWidget.classList.add('pip-on'); btnWidget.innerText = "2º Plano ON"; }
+                if (badgeSidebar) {
+                    badgeSidebar.innerText = "ATIVO EM 2º PLANO";
+                    badgeSidebar.style.background = "#16a34a";
+                    badgeSidebar.style.color = "#fff";
+                }
+            } else {
+                if (btnHeader) btnHeader.classList.remove('active-bg');
+                if (labelHeader) labelHeader.innerText = "2º Plano: OFF";
+                if (btnWidget) { btnWidget.classList.remove('pip-on'); btnWidget.innerText = "2º Plano"; }
+                if (badgeSidebar) {
+                    badgeSidebar.innerText = "DESLIGADO";
+                    badgeSidebar.style.background = "#334155";
+                    badgeSidebar.style.color = "#cbd5e1";
+                }
+            }
+        }
+
+        function alternarRadioSegundoPlano() {
+            if (!radioSegundoPlanoAtivo) ativarRadioSegundoPlano(true);
+            else desligarRadioSegundoPlano();
+        }
+
+        async function ativarRadioSegundoPlano(abrirJanelaFlutuante = true) {
+            radioSegundoPlanoAtivo = true;
+            localStorage.setItem('life_radio_bg_enabled', '1');
+            atualizarUISegundoPlano();
+            ativarTelaSempreAcesa();
+
+            // 1. Mantém canal de áudio vivo para receber voz com a tela apagada ou outro app aberto
+            const bgAudio = document.getElementById('bg-keepalive-audio');
+            if (bgAudio) {
+                if (!bgAudio.src) bgAudio.src = gerarWavSilencioBase64();
+                bgAudio.volume = 0.01;
+                bgAudio.play().catch(() => {});
+            }
+
+            // 2. Controles nativos na barra de notificação / tela de bloqueio do Android
+            if ('mediaSession' in navigator) {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: 'Rádio Zello LifeCasal 360',
+                    artist: `${meuUsuario || 'Canal Ativo'} • Escutando em 2º Plano`,
+                    album: 'LifeCasal 360'
+                });
+                navigator.mediaSession.playbackState = 'playing';
+                try {
+                    navigator.mediaSession.setActionHandler('play', () => {
+                        if (!zelloTransmitindo) iniciarTransmissaoZello();
+                        else pararTransmissaoZello();
+                    });
+                    navigator.mediaSession.setActionHandler('pause', () => {
+                        if (zelloTransmitindo) pararTransmissaoZello();
+                        else iniciarTransmissaoZello();
+                    });
+                    navigator.mediaSession.setActionHandler('stop', () => {
+                        desligarRadioSegundoPlano();
+                    });
+                } catch (e) {}
+            }
+
+            // 3. Abre janela flutuante Picture-in-Picture (sobrepõe outros apps mesmo fechando/minimizando)
+            if (abrirJanelaFlutuante) {
+                await abrirJanelaFlutuanteSobreApps();
+            }
+        }
+
+        function desligarRadioSegundoPlano() {
+            radioSegundoPlanoAtivo = false;
+            localStorage.setItem('life_radio_bg_enabled', '0');
+
+            if (zelloTransmitindo) pararTransmissaoZello();
+
+            // Para áudio keepalive
+            const bgAudio = document.getElementById('bg-keepalive-audio');
+            if (bgAudio) {
+                bgAudio.pause();
+                bgAudio.currentTime = 0;
+            }
+
+            // Fecha janela flutuante PiP (Document PiP ou Video PiP)
+            if (pipJanelaExterna) {
+                try { pipJanelaExterna.close(); } catch (e) {}
+                pipJanelaExterna = null;
+            }
+            if (document.pictureInPictureElement) {
+                document.exitPictureInPicture().catch(() => {});
+            }
+            clearInterval(pipCanvasInterval);
+            pipCanvasInterval = null;
+
+            if ('mediaSession' in navigator) {
+                navigator.mediaSession.playbackState = 'none';
+            }
+
+            liberarTelaSempreAcesa();
+            atualizarUISegundoPlano();
+        }
+
+        async function abrirJanelaFlutuanteSobreApps() {
+            // Método A: Document Picture-in-Picture (Janela interativa flutuante com botão PTT e botão Desligar)
+            if ('documentPictureInPicture' in window) {
+                try {
+                    if (pipJanelaExterna && !pipJanelaExterna.closed) {
+                        pipJanelaExterna.focus();
+                        return;
+                    }
+                    const pipWin = await window.documentPictureInPicture.requestWindow({
+                        width: 250,
+                        height: 195
+                    });
+                    pipJanelaExterna = pipWin;
+
+                    pipWin.document.body.innerHTML = `
+                        <style>
+                            * { margin:0; padding:0; box-sizing:border-box; font-family: system-ui, -apple-system, sans-serif; user-select:none; }
+                            body { background:#0b1120; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:space-between; height:100vh; padding:10px; border:2px solid #f97316; }
+                            .top { width:100%; display:flex; justify-content:space-between; align-items:center; font-size:11px; font-weight:800; color:#fdba74; }
+                            .btn-off { background:#dc2626; color:#fff; border:none; border-radius:8px; padding:3px 8px; font-size:10px; font-weight:800; cursor:pointer; }
+                            .ptt { width:84px; height:84px; border-radius:50%; border:4px solid #f97316; background:#1e293b; color:#fff; font-weight:900; font-size:12px; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 6px 20px rgba(0,0,0,0.6); }
+                            .ptt.tx { background:#991b1b; border-color:#ef4444; transform:scale(1.06); }
+                            .ptt.rx { background:#166534; border-color:#22c55e; }
+                            .status { font-size:11px; font-weight:800; color:#e2e8f0; text-align:center; }
+                        </style>
+                        <div class="top">
+                            <span>📻 RÁDIO 2º PLANO</span>
+                            <button class="btn-off" id="pip-close-bg">Desligar</button>
+                        </div>
+                        <button class="ptt" id="pip-ptt-btn">
+                            <span style="font-size:22px;">🎙️</span>
+                            <span id="pip-ptt-lbl">FALAR</span>
+                        </button>
+                        <div class="status" id="pip-status-lbl">${zelloEstadoTextoAtual}</div>
+                    `;
+
+                    pipWin.document.getElementById('pip-ptt-btn').onclick = () => {
+                        if (!zelloTransmitindo) iniciarTransmissaoZello();
+                        else pararTransmissaoZello();
+                    };
+                    pipWin.document.getElementById('pip-close-bg').onclick = () => {
+                        desligarRadioSegundoPlano();
+                    };
+                    pipWin.addEventListener('pagehide', () => {
+                        pipJanelaExterna = null;
+                    });
+                    sincronizarEstadoJanelaPiP();
+                    return;
+                } catch (e) {}
+            }
+
+            // Método B: Fallback Universal Android Chrome (Video Picture-in-Picture via Canvas ao vivo)
+            try {
+                const canvas = document.getElementById('pip-fallback-canvas');
+                const video = document.getElementById('pip-fallback-video');
+                const ctx = canvas.getContext('2d');
+
+                const desenharFramePiP = () => {
+                    ctx.fillStyle = '#0b1120';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    ctx.strokeStyle = zelloEstadoCorAtual;
+                    ctx.lineWidth = 6;
+                    ctx.strokeRect(4, 4, canvas.width - 8, canvas.height - 8);
+
+                    ctx.fillStyle = '#fdba74';
+                    ctx.font = 'bold 16px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('📻 RÁDIO ZELLO 2º PLANO', canvas.width / 2, 34);
+
+                    ctx.beginPath();
+                    ctx.arc(canvas.width / 2, 92, 34, 0, Math.PI * 2);
+                    ctx.fillStyle = zelloTransmitindo ? '#991b1b' : (zelloReproduzindo ? '#166534' : '#1e293b');
+                    ctx.fill();
+                    ctx.lineWidth = 4;
+                    ctx.strokeStyle = zelloEstadoCorAtual;
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = 'bold 14px sans-serif';
+                    ctx.fillText(zelloTransmitindo ? 'ENVIAR' : 'PTT', canvas.width / 2, 97);
+
+                    ctx.fillStyle = '#e2e8f0';
+                    ctx.font = 'bold 15px sans-serif';
+                    ctx.fillText(zelloEstadoTextoAtual, canvas.width / 2, 156);
+                };
+
+                desenharFramePiP();
+                clearInterval(pipCanvasInterval);
+                pipCanvasInterval = setInterval(desenharFramePiP, 500);
+
+                if (!video.srcObject) {
+                    video.srcObject = canvas.captureStream(10);
+                }
+                await video.play();
+                if (video.requestPictureInPicture && !document.pictureInPictureElement) {
+                    await video.requestPictureInPicture();
+                }
+
+                video.addEventListener('leavepictureinpicture', () => {
+                    clearInterval(pipCanvasInterval);
+                }, { once: true });
+            } catch (e) {}
+        }
+
+        function sincronizarEstadoJanelaPiP() {
+            if (!pipJanelaExterna || pipJanelaExterna.closed) return;
+            try {
+                const btn = pipJanelaExterna.document.getElementById('pip-ptt-btn');
+                const lbl = pipJanelaExterna.document.getElementById('pip-ptt-lbl');
+                const st = pipJanelaExterna.document.getElementById('pip-status-lbl');
+                if (btn) {
+                    btn.classList.remove('tx', 'rx');
+                    if (zelloTransmitindo) btn.classList.add('tx');
+                    else if (zelloReproduzindo) btn.classList.add('rx');
+                }
+                if (lbl) lbl.innerText = zelloTransmitindo ? 'ENVIAR' : 'FALAR';
+                if (st) st.innerText = zelloEstadoTextoAtual;
+            } catch (e) {}
+        }
+
+        // Ativa automaticamente o Picture-in-Picture ao minimizar/trocar de app se "2º Plano" estiver ligado
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && radioSegundoPlanoAtivo) {
+                abrirJanelaFlutuanteSobreApps();
+            } else if (!document.hidden && radioSegundoPlanoAtivo) {
+                ativarTelaSempreAcesa();
+            }
+        });
+
+        // =========================================================================
+        // 4. RÁDIO ZELLO PTT & HISTÓRICO DE ÁUDIO
         // =========================================================================
         let zelloStream = null, zelloRecorder = null, zelloChunks = [];
         let zelloTransmitindo = false, zelloUltimoAudioId = null;
@@ -871,6 +1202,16 @@
             if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
         }, { once: true });
+
+        function atualizarEstadoVisualZello(texto, cor) {
+            zelloEstadoTextoAtual = texto;
+            zelloEstadoCorAtual = cor;
+            const statusTxt = document.getElementById('zello-status-text');
+            const ledDot = document.getElementById('zello-led-dot');
+            if (statusTxt) statusTxt.innerText = texto;
+            if (ledDot) ledDot.style.color = cor;
+            sincronizarEstadoJanelaPiP();
+        }
 
         function alternarAnuncioLocutor() {
             zelloAnunciarNome = !zelloAnunciarNome;
@@ -961,12 +1302,7 @@
         })();
 
         function obterMimeTypeSuportado() {
-            const tipos = [
-                'audio/webm;codecs=opus',
-                'audio/webm',
-                'audio/mp4',
-                'audio/ogg;codecs=opus'
-            ];
+            const tipos = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
             for (const t of tipos) {
                 if (typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(t)) return t;
             }
@@ -977,7 +1313,7 @@
             try {
                 const lista = JSON.parse(localStorage.getItem('life_radio_local_history') || '[]');
                 lista.push(item);
-                if (lista.length > 25) lista.shift();
+                if (lista.length > 20) lista.shift();
                 localStorage.setItem('life_radio_local_history', JSON.stringify(lista));
             } catch (e) {}
         }
@@ -1002,7 +1338,7 @@
                         <span><i class="fa-solid fa-walkie-talkie" style="color:var(--zello-orange);"></i> ${isMe ? 'Você' : (m.emissor || 'Amor')}</span>
                         <span style="font-size:0.65rem; opacity:0.85;">${m.duracao || 1}s</span>
                     </div>
-                    <audio class="msg-audio-player" controls preload="auto" src="${m.audio}"></audio>
+                    <audio class="msg-audio-player" controls preload="metadata" src="${m.audio}"></audio>
                     <div class="meta">${m.hora || ''}</div>
                 `;
                 container.appendChild(bubble);
@@ -1040,15 +1376,12 @@
                 const btnPanel = document.getElementById('btn-radio-panel-rec');
                 const panelStatus = document.getElementById('radio-panel-status');
                 const label = document.getElementById('zello-btn-label');
-                const statusTxt = document.getElementById('zello-status-text');
-                const ledDot = document.getElementById('zello-led-dot');
 
                 btn.classList.add('transmitting');
                 if (btnPanel) btnPanel.innerHTML = `<i class="fa-solid fa-stop"></i> Enviar`;
                 if (panelStatus) panelStatus.innerText = "Gravando áudio no rádio...";
-                ledDot.style.color = 'var(--waze-red)';
                 label.innerText = zelloModoToqueUnico ? "ENVIAR 0s" : "FALANDO 0s";
-                statusTxt.innerText = `🎙️ ${meuUsuario || 'Você'} falando...`;
+                atualizarEstadoVisualZello(`🎙️ ${meuUsuario || 'Você'} falando...`, '#ef4444');
                 tocarBipeZello('start');
 
                 clearInterval(zelloTimerInterval);
@@ -1089,39 +1422,31 @@
                         const emissorNome = meuUsuario || 'Você';
 
                         const registroAudio = {
-                            emissor: emissorNome,
-                            perfil: meuPerfil,
-                            audio: base64Audio,
-                            duracao: duracaoSeg,
-                            hora: hora,
-                            timestamp: agora
+                            emissor: emissorNome, perfil: meuPerfil,
+                            audio: base64Audio, duracao: duracaoSeg,
+                            hora: hora, timestamp: agora
                         };
 
-                        // 1. Salva imediatamente no cache local e exibe na aba Rádio
                         salvarAudioLocalFallback(registroAudio);
                         const locais = JSON.parse(localStorage.getItem('life_radio_local_history') || '[]');
                         renderizarListaHistoricoRadio(locais);
                         if (panelStatus) panelStatus.innerText = `Áudio de ${duracaoSeg}s salvo!`;
 
-                        // 2. Envia transmissão PTT ao vivo e grava no Firebase
                         db.ref('radio_ptt').push({
                             emissor: emissorNome, perfil: meuPerfil, audio: base64Audio, duracao: duracaoSeg, timestamp: agora
                         }).catch(() => {});
 
-                        db.ref('radio_historico').push(registroAudio).catch((err) => {
-                            console.warn("Falha ao sincronizar áudio com Firebase:", err);
-                        });
+                        db.ref('radio_historico').push(registroAudio).catch(() => {});
                     };
                     reader.readAsDataURL(blob);
                 };
 
-                // Grava continuamente sem fatiar o cabeçalho WebM
                 zelloRecorder.start();
             } catch (err) {
                 zelloTransmitindo = false;
                 liberarMicrofoneZello();
                 clearInterval(zelloTimerInterval);
-                alert("Permita o acesso ao microfone no navegador/Android para usar o Rádio Zello!");
+                alert("Permita o acesso ao microfone para usar o Rádio!");
             }
         }
 
@@ -1135,14 +1460,11 @@
             const btn = document.getElementById('btn-zello-ptt');
             const btnPanel = document.getElementById('btn-radio-panel-rec');
             const label = document.getElementById('zello-btn-label');
-            const statusTxt = document.getElementById('zello-status-text');
-            const ledDot = document.getElementById('zello-led-dot');
 
             btn.classList.remove('transmitting');
             if (btnPanel) btnPanel.innerHTML = `<i class="fa-solid fa-microphone"></i> Falar Agora`;
-            ledDot.style.color = 'var(--waze-green)';
             label.innerText = zelloModoToqueUnico ? "TOCAR" : "SEGURE";
-            statusTxt.innerText = "Canal Livre";
+            atualizarEstadoVisualZello("Canal Livre", "#22c55e");
             tocarBipeZello('end');
 
             db.ref('radio_status/' + meuPerfil).set({ falante: meuUsuario || 'Amor', falando: false, timestamp: Date.now() }).catch(() => {});
@@ -1190,14 +1512,11 @@
             db.ref('radio_status/' + parceiroPerfil).on('value', (snap) => {
                 const st = snap.val();
                 const btn = document.getElementById('btn-zello-ptt');
-                const statusTxt = document.getElementById('zello-status-text');
-                const ledDot = document.getElementById('zello-led-dot');
                 const nomeParceiro = (st && st.falante) ? st.falante : 'Amor';
 
                 if (st && st.falando && (Date.now() - st.timestamp < 28000)) {
                     btn.classList.add('receiving');
-                    ledDot.style.color = '#4ade80';
-                    statusTxt.innerText = `🎙️ ${nomeParceiro} falando...`;
+                    atualizarEstadoVisualZello(`🎙️ ${nomeParceiro} falando...`, '#4ade80');
                     mostrarBannerFalante(nomeParceiro, true);
 
                     if (ultimoLocutorAnunciado !== `${nomeParceiro}_${st.timestamp}`) {
@@ -1206,8 +1525,7 @@
                     }
                 } else if (!zelloTransmitindo && !zelloReproduzindo) {
                     btn.classList.remove('receiving');
-                    ledDot.style.color = 'var(--waze-green)';
-                    statusTxt.innerText = "Canal Livre";
+                    atualizarEstadoVisualZello("Canal Livre", "#22c55e");
                     mostrarBannerFalante('', false);
                 }
             });
@@ -1231,11 +1549,10 @@
             zelloReproduzindo = true;
             const item = zelloAudioQueue.shift();
             const btn = document.getElementById('btn-zello-ptt');
-            const statusTxt = document.getElementById('zello-status-text');
             const nomeEmissor = item.emissor || 'Amor';
 
             btn.classList.add('receiving');
-            statusTxt.innerText = `🔊 ${nomeEmissor}`;
+            atualizarEstadoVisualZello(`🔊 ${nomeEmissor}`, '#4ade80');
             mostrarBannerFalante(nomeEmissor, true);
             tocarBipeZello('incoming');
 
@@ -1247,7 +1564,7 @@
                 zelloPlayerAtual = null;
                 if (zelloAudioQueue.length === 0 && !zelloTransmitindo) {
                     btn.classList.remove('receiving');
-                    statusTxt.innerText = "Canal Livre";
+                    atualizarEstadoVisualZello("Canal Livre", "#22c55e");
                     mostrarBannerFalante('', false);
                     tocarBipeZello('end');
                 } else {
@@ -1262,16 +1579,15 @@
                 zelloPlayerAtual = null;
                 btn.classList.remove('receiving');
                 mostrarBannerFalante('', false);
-                statusTxt.innerText = "Ouça na aba Rádio 📻";
+                atualizarEstadoVisualZello("Ouça na aba Rádio 📻", "#fbbc04");
             });
         }
 
-        // Carrega histórico da aba Rádio 📻 (Firebase + Fallback Local)
         function escutarHistoricoRadio() {
             const locaisIniciais = JSON.parse(localStorage.getItem('life_radio_local_history') || '[]');
             if (locaisIniciais.length > 0) renderizarListaHistoricoRadio(locaisIniciais);
 
-            db.ref('radio_historico').limitToLast(35).on('value', (snap) => {
+            db.ref('radio_historico').limitToLast(30).on('value', (snap) => {
                 const listaFirebase = [];
                 snap.forEach((child) => {
                     const m = child.val();
@@ -1279,9 +1595,7 @@
                 });
 
                 if (listaFirebase.length > 0) {
-                    try {
-                        localStorage.setItem('life_radio_local_history', JSON.stringify(listaFirebase.slice(-25)));
-                    } catch (e) {}
+                    try { localStorage.setItem('life_radio_local_history', JSON.stringify(listaFirebase.slice(-20))); } catch (e) {}
                     renderizarListaHistoricoRadio(listaFirebase);
                 } else {
                     const locais = JSON.parse(localStorage.getItem('life_radio_local_history') || '[]');
@@ -1317,7 +1631,7 @@
         })();
 
         // =========================================================================
-        // 4. BATERIA, REDE E LOGIN
+        // 5. BATERIA, REDE E LOGIN
         // =========================================================================
         if ('getBattery' in navigator) {
             navigator.getBattery().then(b => {
@@ -1390,6 +1704,11 @@
                 carregarIncidentesTrânsito();
                 configurarCliqueNoMapa();
                 iniciarCicloSemaforosRegressivos();
+
+                // Restaura preferência do Rádio em 2º plano se estava ligada antes
+                if (localStorage.getItem('life_radio_bg_enabled') === '1') {
+                    ativarRadioSegundoPlano(false);
+                }
             };
 
             const timeoutLogin = setTimeout(() => { if (!loginConcluido) finalizarAcesso(); }, 3000);
@@ -1410,14 +1729,18 @@
                 .catch(() => { clearTimeout(timeoutLogin); finalizarAcesso(); });
         }
 
-        function fazerLogout() { localStorage.clear(); location.reload(); }
+        function fazerLogout() {
+            desligarRadioSegundoPlano();
+            localStorage.clear();
+            location.reload();
+        }
         if (localStorage.getItem('life_user')) {
             document.getElementById('login-user').value = localStorage.getItem('life_user');
             document.getElementById('login-perfil').value = localStorage.getItem('life_perfil') || 'pessoa1';
         }
 
         // =========================================================================
-        // 5. NAVEGAÇÃO COM ZOOM MANUAL LIVRE E VOZ TURN-BY-TURN
+        // 6. NAVEGAÇÃO COM ZOOM MANUAL LIVRE E VOZ TURN-BY-TURN
         // =========================================================================
         async function pesquisarEndereco() {
             const query = document.getElementById('input-search').value.trim();
@@ -1612,7 +1935,7 @@
             }
 
             const agora = Date.now();
-            if (agora - ultimaChecagemRecalculo >= 2500 && rotaCoordsAtuais.length > 0) {
+            if (agora - ultimaChecagemRecalculo >= 3000 && rotaCoordsAtuais.length > 0) {
                 ultimaChecagemRecalculo = agora;
                 let menorDist = Infinity;
                 for (let i = 0; i < rotaCoordsAtuais.length; i++) {
@@ -1620,7 +1943,7 @@
                     if (d < menorDist) menorDist = d;
                     if (menorDist < 20) break;
                 }
-                if (menorDist > 38) {
+                if (menorDist > 40) {
                     traçarRotaParaDestino(destinoAtual.lat, destinoAtual.lng, destinoAtual.nome, true);
                 }
             }
@@ -1671,7 +1994,7 @@
         }
 
         // =========================================================================
-        // 6. INCIDENTES, RADARES, SEMÁFOROS E LUGARES
+        // 7. INCIDENTES, RADARES, SEMÁFOROS E LUGARES
         // =========================================================================
         function reportarAlertaTrânsito() {
             if (!minhaUltimaPos) { alert("Aguardando sinal do GPS..."); return; }
@@ -1799,6 +2122,7 @@
         function iniciarCicloSemaforosRegressivos() {
             if (semaforosIntervalId) clearInterval(semaforosIntervalId);
             semaforosIntervalId = setInterval(() => {
+                if (document.hidden) return; // Economiza CPU quando app minimizado
                 semaforosMapa.forEach(s => {
                     s.tempoRestante--;
                     if (s.tempoRestante <= 0) {
@@ -1910,7 +2234,7 @@
         }
 
         // =========================================================================
-        // 7. RASTREAMENTO GPS (SEM RESETAR O ZOOM MANUAL DO USUÁRIO)
+        // 8. RASTREAMENTO GPS OTIMIZADO (ECONOMIA DE BATERIA E DADOS)
         // =========================================================================
         function criarMarcadorLife(urlFoto, bat, eParceiro = false, velocidade = 0) {
             const img = urlFoto || `https://ui-avatars.com/api/?name=${eParceiro?'Amor':'Voce'}&background=${eParceiro?'a855f7':'2563eb'}&color=fff`;
@@ -1955,7 +2279,7 @@
                 atualizarNavegacaoTempoReal(lat, lng);
 
                 rastroTrajetoCoords.push([lat, lng]);
-                if (rastroTrajetoCoords.length > 50) rastroTrajetoCoords.shift();
+                if (rastroTrajetoCoords.length > 45) rastroTrajetoCoords.shift();
                 rastroPolyline.setLatLngs(rastroTrajetoCoords);
 
                 document.getElementById('stat-speed').innerHTML = `${v.toFixed(0)} <span style="font-size:0.7rem;">km/h</span>`;
@@ -1969,14 +2293,19 @@
                     meuMarcador.setIcon(criarMarcadorLife(fotoPerfilUrl, bateriaNivel, false, v));
                 }
 
-                // Acompanha apenas a posição (panTo) sem mexer no nível de zoom escolhido por você
                 if (modoNavegacaoAtivo && !cameraLivreManual) {
                     map.panTo([lat, lng], { animate: false });
                 }
 
+                // Sincroniza apenas se moveu >= 4m ou se passaram 3s (economia de bateria/rede)
                 const agora = Date.now();
-                if (agora - ultimoSyncFirebaseGps >= 1200) {
+                const distDesdeUltimoEnvio = ultimaPosEnviadaFirebase
+                    ? calcularDistancia(lat, lng, ultimaPosEnviadaFirebase[0], ultimaPosEnviadaFirebase[1])
+                    : 999;
+
+                if ((distDesdeUltimoEnvio >= 4 && agora - ultimoSyncFirebaseGps >= 1200) || (agora - ultimoSyncFirebaseGps >= 4000)) {
                     ultimoSyncFirebaseGps = agora;
+                    ultimaPosEnviadaFirebase = [lat, lng];
                     db.ref('casal/' + meuPerfil).set({
                         lat: lat, lng: lng, speed: v,
                         foto: fotoPerfilUrl, bateria: bateriaNivel, timestamp: agora
@@ -1984,7 +2313,7 @@
                 }
 
                 atualizarDistancia();
-            }, (err) => console.error(err), { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 });
+            }, (err) => console.error(err), { enableHighAccuracy: true, timeout: 6000, maximumAge: 0 });
         }
 
         function escutarParceiro() {
@@ -2007,7 +2336,7 @@
         }
 
         // =========================================================================
-        // 8. CHAT SOMENTE MENSAGENS DE TEXTO
+        // 9. CHAT SOMENTE MENSAGENS DE TEXTO
         // =========================================================================
         function enviarMensagem() {
             const input = document.getElementById('chat-input');
@@ -2067,7 +2396,7 @@
         }
 
         // =========================================================================
-        // 9. SOS, PERFIL E CONTROLES GERAIS
+        // 10. SOS, PERFIL E CONTROLES GERAIS
         // =========================================================================
         let audioCtx = null, sirenOsc = null;
         function tocarSirene() {
